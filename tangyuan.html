@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>H6 图片助手</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { 
+      font-family: system-ui, sans-serif; 
+      background: #f2f4f8; 
+      padding: 16px 12px 40px; 
+      color: #1e1e2f; 
+      transition: transform 0.3s ease; /* 旋转动画 */
+    }
+    
+    /* 强制横屏模式下的样式 */
+    body.force-landscape {
+      transform: rotate(90deg);
+      transform-origin: left top;
+      /* 旋转后的宽高互换，并调整位置以填满屏幕 */
+      width: 100vh;
+      height: 100vw;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      padding: 12px 16px;
+      overflow-x: hidden;
+      overflow-y: auto;
+      background: #f2f4f8;
+    }
+
+    h1 { font-size: 1.5rem; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+    
+    .header-controls { display: flex; gap: 10px; }
+    .btn-sm { width: auto; padding: 6px 16px; font-size: 0.85rem; border-radius: 20px; margin: 0; background: #fff; color: #1e2b38; border: 1px solid #cddae6; }
+    
+    /* 横屏下改用网格布局 */
+    body.force-landscape .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    
+    /* 取色器独占一整行或者跨列 */
+    body.force-landscape .card.color-card {
+      grid-column: 1 / -1;
+    }
+
+    .card { background: #fff; border-radius: 20px; padding: 18px 16px; margin-bottom: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.04); }
+    .title { font-size: 1.1rem; font-weight: 600; margin-bottom: 12px; }
+    
+    .file-btn { display: block; width: 100%; padding: 14px; text-align: center; background: #f7f9fc; border: 2px dashed #b8c9da; border-radius: 14px; color: #2e577a; font-size: 0.95rem; margin-bottom: 12px; position: relative; overflow: hidden; }
+    .file-btn input { position: absolute; left: 0; top: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 0; }
+    .count { font-size: 0.8rem; color: #195b80; margin-bottom: 8px; }
+    .thumbs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; max-height: 120px; overflow-y: auto; }
+    .thumbs img { width: 56px; height: 56px; object-fit: cover; border-radius: 10px; border: 1px solid #e1e9f0; }
+    .row { display: flex; gap: 10px; align-items: center; margin-bottom: 12px; flex-wrap: wrap; }
+    .row label { font-size: 0.85rem; color: #3d4e5f; }
+    .row input, .row select { flex: 1; min-width: 80px; padding: 10px 14px; border: 1px solid #d3dfea; border-radius: 30px; font-size: 0.95rem; outline: none; background: #fff; }
+    .row .label-wide { min-width: 70px; }
+    button { width: 100%; padding: 14px; background: #2a7faa; color: #fff; border: none; border-radius: 40px; font-size: 1rem; font-weight: 500; cursor: pointer; }
+    button:active { background: #1f6287; }
+    button:disabled { opacity: 0.5; }
+    
+    .result { margin-top: 12px; font-size: 0.85rem; color: #2f6b2f; background: #eaf6ea; padding: 10px 14px; border-radius: 12px; display: none; word-break: break-all; }
+    .result.show { display: block; }
+    .result.fail { color: #a12a2a; background: #fdeaea; }
+    
+    canvas { width: 100%; max-height: 400px; border-radius: 14px; background: #d9e2ec; touch-action: none; display: block; margin: 10px 0; object-fit: contain; }
+    .color-row { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+    .swatch { width: 52px; height: 52px; border-radius: 14px; border: 2px solid #e1e9f0; }
+    .hex { font-size: 1.2rem; font-weight: 600; font-family: monospace; }
+    .copy-btn { width: auto; padding: 8px 20px; font-size: 0.85rem; background: #fff; color: #1e2b38; border: 1px solid #cddae6; }
+    
+    .folder-status { font-size: 0.8rem; color: #2f6b2f; background: #eaf6ea; padding: 8px 12px; border-radius: 10px; margin-bottom: 12px; display: none; }
+    .folder-status.show { display: block; }
+    .folder-status.fail { color: #a12a2a; background: #fdeaea; }
+    .btn-secondary { background: #fff; color: #1e2b38; border: 1px solid #cddae6; margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+
+  <h1>
+    📸 H6 图片助手
+    <div class="header-controls">
+      <button id="toggleScreenBtn" class="btn-sm">🔄 横屏</button>
+    </div>
+  </h1>
+
+  <div class="container">
+    <!-- 文件夹授权 -->
+    <div class="card" style="padding: 14px 16px;">
+      <button id="pickFolderBtn" class="btn-secondary">📂 选择保存文件夹（必须）</button>
+      <div class="folder-status" id="folderStatus">尚未授权文件夹</div>
+    </div>
+
+    <!-- 1. 批量缩放图片 -->
+    <div class="card">
+      <div class="title">1. 批量缩放图片</div>
+      <label class="file-btn">
+        点击选择图片（可多选）
+        <input type="file" id="resizeInput" accept="image/*" multiple>
+      </label>
+      <div class="count" id="resizeCount">已选 0 张</div>
+      <div class="thumbs" id="resizeThumbs"></div>
+
+      <div class="row">
+        <label class="label-wide">缩放模式</label>
+        <select id="resizeMode">
+          <option value="width">按宽度（高度自动）</option>
+          <option value="height">按高度（宽度自动）</option>
+          <option value="force">强制宽高</option>
+        </select>
+      </div>
+      <div class="row">
+        <label class="label-wide">宽度(px)</label>
+        <input type="number" id="targetW" value="800" min="1">
+      </div>
+      <div class="row">
+        <label class="label-wide">高度(px)</label>
+        <input type="number" id="targetH" value="600" min="1">
+      </div>
+      <div class="row">
+        <label class="label-wide">输出格式</label>
+        <select id="outputFormat">
+          <option value="original">保留原格式</option>
+          <option value="jpg">转 JPG</option>
+          <option value="png">转 PNG</option>
+        </select>
+      </div>
+      <div class="row">
+        <label class="label-wide">图片质量</label>
+        <input type="range" id="quality" min="0.1" max="1.0" step="0.05" value="0.92" style="flex:1;">
+        <span id="qualityVal" style="font-size:0.85rem; min-width:40px;">0.92</span>
+      </div>
+      <div class="row">
+        <label class="label-wide">保存方式</label>
+        <select id="saveMode">
+          <option value="overwrite">覆盖原图（需同名）</option>
+          <option value="copy">保存副本（新文件名）</option>
+        </select>
+      </div>
+
+      <button id="resizeBtn">开始缩放并保存</button>
+      <div class="result" id="resizeResult"></div>
+    </div>
+
+    <!-- 2. 批量改名 -->
+    <div class="card">
+      <div class="title">2. 批量改名</div>
+      <label class="file-btn">
+        点击选择图片（可多选）
+        <input type="file" id="renameInput" accept="image/*" multiple>
+      </label>
+      <div class="count" id="renameCount">已选 0 张</div>
+      <div class="row">
+        <label>前缀</label><input type="text" id="prefix" value="H6_">
+        <label>起始</label><input type="number" id="startNum" value="1">
+      </div>
+      <div class="row">
+        <label class="label-wide">保存方式</label>
+        <select id="renameSaveMode">
+          <option value="copy">保存副本（新文件名）</option>
+          <option value="overwrite">覆盖原图（同原名）</option>
+        </select>
+      </div>
+      <button id="renameBtn">重命名并保存</button>
+      <div class="result" id="renameResult"></div>
+    </div>
+
+    <!-- 3. 取色器 -->
+    <div class="card color-card">
+      <div class="title">3. 取色器</div>
+      <label class="file-btn">
+        点击选择一张图片
+        <input type="file" id="colorInput" accept="image/*">
+      </label>
+      <canvas id="colorCanvas" width="400" height="300"></canvas>
+      <div class="color-row">
+        <div class="swatch" id="swatch" style="background:#fff"></div>
+        <span class="hex" id="hex">#FFFFFF</span>
+        <button class="copy-btn" id="copyBtn">复制</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ---------- 全局状态 ----------
+    let folderGranted = false;
+    let folderName = '';
+    const hasNativeBridge = typeof WtaDirectory !== 'undefined';
+    let isLandscape = false;
+
+    // ---------- Toast ----------
+    function toast(msg) {
+      const el = document.createElement('div');
+      el.textContent = msg;
+      el.style.cssText = 'position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:#1e2b38;color:#fff;padding:10px 24px;border-radius:40px;font-size:0.9rem;z-index:9999;max-width:80%;text-align:center;';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 2500);
+    }
+
+    // ---------- 横竖屏切换逻辑 ----------
+    document.getElementById('toggleScreenBtn').addEventListener('click', () => {
+      isLandscape = !isLandscape;
+      const btn = document.getElementById('toggleScreenBtn');
+      if (isLandscape) {
+        document.body.classList.add('force-landscape');
+        btn.textContent = '📱 竖屏';
+        // 尝试调用原生屏幕旋转 (部分 WebView 支持)
+        if (window.screen && window.screen.orientation && window.screen.orientation.lock) {
+          window.screen.orientation.lock('landscape').catch(() => {});
+        }
+      } else {
+        document.body.classList.remove('force-landscape');
+        btn.textContent = '🔄 横屏';
+        if (window.screen && window.screen.orientation && window.screen.orientation.unlock) {
+          window.screen.orientation.unlock();
+        }
+      }
+      // 旋转后重置一下画布尺寸防止取色错位
+      setTimeout(() => {
+        const canvas = document.getElementById('colorCanvas');
+        if(canvas && canvas.width > 0) {
+           // 这里只是触发一下尺寸变更，实际需要重新加载图片才能完美适配
+        }
+      }, 300);
+    });
+
+    // ---------- 文件夹授权 ----------
+    document.getElementById('pickFolderBtn').addEventListener('click', async () => {
+      if (!hasNativeBridge) return toast('无原生桥，无法保存');
+      try {
+        const result = await WtaDirectory.pick();
+        if (result && result.granted) {
+          folderGranted = true;
+          folderName = result.name || '已授权';
+          const status = document.getElementById('folderStatus');
+          status.textContent = `✅ 已授权文件夹：${folderName}`;
+          status.className = 'folder-status show';
+          toast('授权成功');
+        } else {
+          toast('未授权');
+        }
+      } catch (err) {
+        toast('授权失败：' + err.message);
+      }
+    });
+
+    // ---------- 核心：Blob 转二进制并保存 ----------
+    async function saveFile(blob, filename) {
+      if (!folderGranted) throw new Error('请先授权文件夹');
+      
+      const arrayBuffer = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsArrayBuffer(blob);
+      });
+
+      const uint8Array = new Uint8Array(arrayBuffer);
+      const result = await WtaDirectory.write(filename, uint8Array);
+      
+      if (!result || !result.ok) {
+        throw new Error('原生桥返回失败: ' + JSON.stringify(result));
+      }
+      return true;
+    }
+
+    // ================= 1. 批量缩放图片 =================
+    const resizeInput = document.getElementById('resizeInput');
+    const resizeThumbs = document.getElementById('resizeThumbs');
+    const resizeCount = document.getElementById('resizeCount');
+    const resizeResult = document.getElementById('resizeResult');
+    let resizeFiles = [];
+
+    document.getElementById('quality').addEventListener('input', (e) => {
+      document.getElementById('qualityVal').textContent = e.target.value;
+    });
+
+    resizeInput.addEventListener('change', (e) => {
+      resizeFiles = [...resizeFiles, ...Array.from(e.target.files)].filter(f => f.type.startsWith('image/'));
+      const seen = new Set();
+      resizeFiles = resizeFiles.filter(f => {
+        const k = f.name + f.size + f.lastModified;
+        if (seen.has(k)) return false;
+        seen.add(k); return true;
+      });
+      resizeCount.textContent = `已选 ${resizeFiles.length} 张`;
+      resizeThumbs.innerHTML = '';
+      resizeFiles.slice(0, 10).forEach(f => {
+        const img = document.createElement('img');
+        img.src = URL.createObjectURL(f);
+        resizeThumbs.appendChild(img);
+      });
+      resizeInput.value = '';
+    });
+
+    function loadImage(file) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        const url = URL.createObjectURL(file);
+        img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('图片加载失败')); };
+        img.src = url;
+      });
+    }
+
+    function resizeImage(img, mode, targetW, targetH, format, quality) {
+      return new Promise((resolve, reject) => {
+        let w, h;
+        const origW = img.width, origH = img.height;
+        if (mode === 'width') { w = targetW; h = Math.round(origH * (targetW / origW)); }
+        else if (mode === 'height') { h = targetH; w = Math.round(origW * (targetH / origH)); }
+        else { w = targetW; h = targetH; }
+
+        const canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+
+        let mime, ext;
+        if (format === 'original') {
+          const name = img.src || '';
+          if (name.includes('.png')) { mime = 'image/png'; ext = '.png'; }
+          else { mime = 'image/jpeg'; ext = '.jpg'; }
+        } else if (format === 'jpg') {
+          mime = 'image/jpeg'; ext = '.jpg';
+        } else {
+          mime = 'image/png'; ext = '.png';
+        }
+
+        canvas.toBlob((blob) => {
+          if (blob) resolve({ blob, w, h, ext, mime });
+          else reject(new Error('生成图片失败'));
+        }, mime, quality);
+      });
+    }
+
+    document.getElementById('resizeBtn').addEventListener('click', async () => {
+      if (!resizeFiles.length) return toast('请先选图');
+      if (!folderGranted) return toast('请先授权文件夹');
+
+      const mode = document.getElementById('resizeMode').value;
+      const targetW = parseInt(document.getElementById('targetW').value);
+      const targetH = parseInt(document.getElementById('targetH').value);
+      const format = document.getElementById('outputFormat').value;
+      const quality = parseFloat(document.getElementById('quality').value);
+      const saveMode = document.getElementById('saveMode').value;
+
+      resizeResult.className = 'result show';
+      resizeResult.textContent = '处理中...';
+      let ok = 0, fail = 0;
+      let failMessages = [];
+
+      for (const file of resizeFiles) {
+        try {
+          const img = await loadImage(file);
+          const { blob, w, h, ext } = await resizeImage(img, mode, targetW, targetH, format, quality);
+
+          const baseName = file.name.replace(/\.[^.]+$/, '');
+          let newName;
+          if (saveMode === 'overwrite') {
+            newName = baseName + ext;
+          } else {
+            newName = `${baseName}_${w}x${h}${ext}`;
+          }
+
+          await saveFile(blob, newName);
+          ok++;
+          await new Promise(r => setTimeout(r, 100));
+        } catch (err) {
+          fail++;
+          failMessages.push(`${file.name}: ${err.message}`);
+          console.error(err);
+        }
+      }
+
+      if (fail === 0) {
+        resizeResult.textContent = `✅ 完成：成功 ${ok} 张，已保存到「${folderName}」文件夹。`;
+      } else {
+        resizeResult.textContent = `⚠️ 完成：成功 ${ok} 张，失败 ${fail} 张。\n${failMessages.join('\n')}`;
+        resizeResult.classList.add('fail');
+      }
+    });
+
+    // ================= 2. 批量改名 =================
+    const renameInput = document.getElementById('renameInput');
+    const renameCount = document.getElementById('renameCount');
+    const renameResult = document.getElementById('renameResult');
+    let renameFiles = [];
+
+    renameInput.addEventListener('change', (e) => {
+      renameFiles = [...renameFiles, ...Array.from(e.target.files)].filter(f => f.type.startsWith('image/'));
+      const seen = new Set();
+      renameFiles = renameFiles.filter(f => {
+        const k = f.name + f.size + f.lastModified;
+        if (seen.has(k)) return false;
+        seen.add(k); return true;
+      });
+      renameCount.textContent = `已选 ${renameFiles.length} 张`;
+      renameInput.value = '';
+    });
+
+    document.getElementById('renameBtn').addEventListener('click', async () => {
+      if (!renameFiles.length) return toast('请先选图');
+      if (!folderGranted) return toast('请先授权文件夹');
+
+      const prefix = document.getElementById('prefix').value.trim() || 'H6_';
+      const start = parseInt(document.getElementById('startNum').value) || 1;
+      const saveMode = document.getElementById('renameSaveMode').value;
+
+      renameResult.className = 'result show';
+      renameResult.textContent = '处理中...';
+      let ok = 0, fail = 0;
+
+      for (let i = 0; i < renameFiles.length; i++) {
+        const file = renameFiles[i];
+        try {
+          const ext = (file.name.match(/\.\w+$/) || ['.jpg'])[0];
+          let newName;
+          if (saveMode === 'overwrite') {
+            newName = file.name;
+          } else {
+            newName = `${prefix}${start + i}${ext}`;
+          }
+
+          const blob = file.slice(0, file.size, file.type);
+          await saveFile(blob, newName);
+          ok++;
+          await new Promise(r => setTimeout(r, 100));
+        } catch (err) {
+          fail++;
+          console.error(err);
+        }
+      }
+
+      if (fail === 0) {
+        renameResult.textContent = `✅ 完成：成功 ${ok} 张，已保存到「${folderName}」文件夹。`;
+      } else {
+        renameResult.textContent = `⚠️ 完成：成功 ${ok} 张，失败 ${fail} 张。`;
+        renameResult.classList.add('fail');
+      }
+    });
+
+    // ================= 3. 取色器 =================
+    const colorInput = document.getElementById('colorInput');
+    const canvas = document.getElementById('colorCanvas');
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    const swatch = document.getElementById('swatch');
+    const hexEl = document.getElementById('hex');
+
+    ctx.fillStyle = '#d9e2ec';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    colorInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const img = new Image();
+      const url = URL.createObjectURL(file);
+      img.src = url;
+      img.onload = () => {
+        URL.revokeObjectURL(url);
+        let w = img.width, h = img.height;
+        const maxW = 1200, maxH = 1200;
+        if (w > maxW || h > maxH) {
+          const r = Math.min(maxW / w, maxH / h);
+          w = Math.floor(w * r); h = Math.floor(h * r);
+        }
+        canvas.width = w; canvas.height = h;
+        ctx.drawImage(img, 0, 0, w, h);
+      };
+      colorInput.value = '';
+    });
+
+    canvas.addEventListener('mousedown', pick);
+    canvas.addEventListener('touchstart', (e) => { e.preventDefault(); pick(e); }, { passive: false });
+
+    function pick(e) {
+      const rect = canvas.getBoundingClientRect();
+      const scaleX = canvas.width / rect.width;
+      const scaleY = canvas.height / rect.height;
+      let cx, cy;
+      if (e.touches) {
+        cx = e.touches[0].clientX; cy = e.touches[0].clientY;
+      } else {
+        cx = e.clientX; cy = e.clientY;
+      }
+      const x = Math.floor((cx - rect.left) * scaleX);
+      const y = Math.floor((cy - rect.top) * scaleY);
+      if (x < 0 || y < 0 || x >= canvas.width || y >= canvas.height) return;
+      try {
+        const p = ctx.getImageData(x, y, 1, 1).data;
+        const hex = '#' + [p[0], p[1], p[2]].map(c => c.toString(16).padStart(2, '0')).join('').toUpperCase();
+        swatch.style.background = hex;
+        hexEl.textContent = hex;
+      } catch (err) { console.warn(err); }
+    }
+
+    document.getElementById('copyBtn').addEventListener('click', () => {
+      const text = hexEl.textContent;
+      navigator.clipboard.writeText(text).then(() => toast('已复制 ' + text)).catch(() => {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        toast('已复制 ' + text);
+      });
+    });
+  </script>
+</body>
+</html>
