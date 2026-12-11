@@ -1,341 +1,311 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>48个音标学习 · 字母导向</title>
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
-        body { background: #f6f9fc; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif; padding: 16px 12px 40px; color: #1a2b3c; }
-        h1 { font-size: 1.7rem; font-weight: 600; text-align: center; margin-bottom: 8px; color: #0b2b44; }
-        .subhead { text-align: center; font-size: 0.85rem; color: #5f7d9c; margin-bottom: 20px; border-bottom: 2px solid #d0e2f0; padding-bottom: 12px; }
-        .section-title { font-size: 1.25rem; font-weight: 600; margin: 24px 0 12px 6px; color: #1f4e7a; display: flex; align-items: center; gap: 8px; }
-        .section-title span { background: #1f4e7a; color: white; font-size: 0.9rem; padding: 2px 10px; border-radius: 30px; }
-        .vowel-section .section-title span { background: #2a7f62; }
-        .consonant-section .section-title span { background: #b65f3a; }
-        .special-section .section-title span { background: #7b4a9e; }
-        .card { background: white; border-radius: 20px; padding: 14px 16px; margin-bottom: 12px; box-shadow: 0 4px 10px rgba(0,20,30,0.05); border: 1px solid #e2edf7; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
-        .letter-badge { font-size: 1.6rem; font-weight: 700; color: #0d2e47; line-height: 1.2; min-width: 55px; }
-        .phonetic { font-size: 1.3rem; font-weight: 600; color: #1f4e7a; background: #e9f0f9; padding: 0 8px; border-radius: 20px; line-height: 1.5; white-space: nowrap; }
-        .chinese { font-size: 0.95rem; background: #fef4e6; color: #9e5e2b; padding: 2px 8px; border-radius: 16px; font-weight: 500; white-space: nowrap; }
-        .examples { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; flex: 1 1 180px; margin-left: 4px; }
-        .example-item { display: flex; align-items: center; gap: 4px; background: #f2f8ff; padding: 4px 8px 4px 12px; border-radius: 28px; font-size: 1rem; font-weight: 500; color: #0e3b5c; border: 1px solid #d3e4f5; white-space: nowrap; }
-        .example-item span { font-weight: 600; color: #0b2b44; }
-        .speaker-icon { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; background: #d9e9fa; border-radius: 50%; cursor: pointer; color: #1f5a8e; font-size: 1.1rem; margin-left: 2px; flex-shrink: 0; }
-        .speaker-icon:active { background: #b8d4f0; transform: scale(0.92); }
-        .speaker-icon svg { width: 16px; height: 16px; fill: currentColor; }
-        .note { font-size: 0.75rem; color: #7c95ad; text-align: center; margin-top: 24px; border-top: 1px dashed #bdd3e8; padding-top: 16px; }
-        @media (max-width: 480px) {
-            .card { padding: 12px; }
-            .letter-badge { font-size: 1.4rem; min-width: 45px; }
-            .phonetic { font-size: 1.1rem; }
-            .chinese { font-size: 0.85rem; }
-            .example-item { font-size: 0.9rem; padding: 3px 6px 3px 10px; }
-            .speaker-icon { width: 24px; height: 24px; }
-            .speaker-icon svg { width: 14px; height: 14px; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>48个音标学习 · 字母导向</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-tap-highlight-color:transparent}
+body{background:#f6f9fc;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;padding:16px 12px 40px;color:#1a2b3c}
+h1{font-size:1.7rem;font-weight:600;text-align:center;margin-bottom:8px;color:#0b2b44}
+.subhead{text-align:center;font-size:.85rem;color:#5f7d9c;margin-bottom:20px;border-bottom:2px solid #d0e2f0;padding-bottom:12px}
+.section-title{font-size:1.25rem;font-weight:600;margin:24px 0 12px 6px;color:#1f4e7a;display:flex;align-items:center;gap:8px}
+.section-title span{background:#1f4e7a;color:#fff;font-size:.9rem;padding:2px 10px;border-radius:30px}
+.vowel-section .section-title span{background:#2a7f62}
+.consonant-section .section-title span{background:#b65f3a}
+.special-section .section-title span{background:#7b4a9e}
+.card{background:#fff;border-radius:20px;padding:14px 16px;margin-bottom:12px;box-shadow:0 4px 10px rgba(0,20,30,.05);border:1px solid #e2edf7;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px}
+.letter-badge{font-size:1.6rem;font-weight:700;color:#0d2e47;line-height:1.2;min-width:55px}
+.phonetic{font-size:1.3rem;font-weight:600;color:#1f4e7a;background:#e9f0f9;padding:0 8px;border-radius:20px;line-height:1.5;white-space:nowrap}
+.chinese{font-size:.95rem;background:#fef4e6;color:#9e5e2b;padding:2px 8px;border-radius:16px;font-weight:500;white-space:nowrap}
+.examples{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;flex:1 1 180px;margin-left:4px}
+/* 单词字体放大 */
+.example-item{display:flex;align-items:center;gap:4px;background:#f2f8ff;padding:4px 8px 4px 12px;border-radius:28px;font-size:1.25rem;font-weight:700;color:#0e3b5c;border:1px solid #d3e4f5;white-space:nowrap}
+.example-item span{font-weight:700;color:#0b2b44;font-size:1.25rem}
+.speaker-icon{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;background:#d9e9fa;border-radius:50%;cursor:pointer;color:#1f5a8e;font-size:1.1rem;margin-left:2px;flex-shrink:0}
+.speaker-icon:active{background:#b8d4f0;transform:scale(.92)}
+.speaker-icon svg{width:16px;height:16px;fill:currentColor}
+.note{font-size:.75rem;color:#7c95ad;text-align:center;margin-top:24px;border-top:1px dashed #bdd3e8;padding-top:16px}
+@media(max-width:480px){
+  .card{padding:12px}
+  .letter-badge{font-size:1.4rem;min-width:45px}
+  .phonetic{font-size:1.1rem}
+  .chinese{font-size:.85rem}
+  .example-item{font-size:1.1rem;padding:3px 6px 3px 10px}
+  .example-item span{font-size:1.1rem}
+  .speaker-icon{width:24px;height:24px}
+  .speaker-icon svg{width:14px;height:14px}
+}
+</style>
 </head>
 <body>
 
-    <h1>🎧 48个音标 · 字母导向</h1>
-    <div class="subhead">点击小喇叭 · 读两次</div>
+<h1>🎧 48个音标 · 字母导向</h1>
+<div class="subhead">点击小喇叭 · 读两次</div>
 
-    <!-- 元音 -->
-    <div class="vowel-section">
-        <div class="section-title">🔊 元音 <span>20</span></div>
+<div class="vowel-section">
+<div class="section-title">🔊 元音 <span>20</span></div>
 
-        <div class="card"><div class="letter-badge">Aa</div><div class="phonetic">/æ/</div><div class="chinese">哎（大口）</div><div class="examples">
-            <div class="example-item"><span>cat</span><div class="speaker-icon" data-word="cat"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-            <div class="example-item"><span>apple</span><div class="speaker-icon" data-word="apple"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-        </div></div>
-        <div class="card"><div class="letter-badge">Aa</div><div class="phonetic">/eɪ/</div><div class="chinese">诶衣</div><div class="examples">
-            <div class="example-item"><span>cake</span><div class="speaker-icon" data-word="cake"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-            <div class="example-item"><span>day</span><div class="speaker-icon" data-word="day"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-        </div></div>
-        <div class="card"><div class="letter-badge">Aa</div><div class="phonetic">/ə/</div><div class="chinese">呃（最轻）</div><div class="examples">
-            <div class="example-item"><span>about</span><div class="speaker-icon" data-word="about"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-            <div class="example-item"><span>teacher</span><div class="speaker-icon" data-word="teacher"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-        </div></div>
-        <div class="card"><div class="letter-badge">Aa</div><div class="phonetic">/ɑː/</div><div class="chinese">啊（张大）</div><div class="examples">
-            <div class="example-item"><span>car</span><div class="speaker-icon" data-word="car"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-            <div class="example-item"><span>father</span><div class="speaker-icon" data-word="father"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-        </div></div>
-        <div class="card"><div class="letter-badge">Aa</div><div class="phonetic">/eə/</div><div class="chinese">哎呃</div><div class="examples">
-            <div class="example-item"><span>air</span><div class="speaker-icon" data-word="air"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-            <div class="example-item"><span>care</span><div class="speaker-icon" data-word="care"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-        </div></div>
-        <div class="card"><div class="letter-badge">Ee</div><div class="phonetic">/e/</div><div class="chinese">哎（小口）</div><div class="examples">
-            <div class="example-item"><span>bed</span><div class="speaker-icon" data-word="bed"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-            <div class="example-item"><span>pen</span><div class="speaker-icon" data-word="pen"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-        </div></div>
-        <div class="card"><div class="letter-badge">Ee</div><div class="phonetic">/iː/</div><div class="chinese">衣（长）</div><div class="examples">
-            <div class="example-item"><span>see</span><div class="speaker-icon" data-word="see"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-            <div class="example-item"><span>tea</span><div class="speaker-icon" data-word="tea"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-        </div></div>
-        <div class="card"><div class="letter-badge">Ee</div><div class="phonetic">/ɪə/</div><div class="chinese">衣呃</div><div class="examples">
-            <div class="example-item"><span>here</span><div class="speaker-icon" data-word="here"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-            <div class="example-item"><span>near</span><div class="speaker-icon" data-word="near"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-        </div></div>
-        <div class="card"><div class="letter-badge">Ii</div><div class="phonetic">/ɪ/</div><div class="chinese">衣（短）</div><div class="examples">
-            <div class="example-item"><span>sit</span><div class="speaker-icon" data-word="sit"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-            <div class="example-item"><span>big</span><div class="speaker-icon" data-word="big"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-        </div></div>
-        <div class="card"><div class="letter-badge">Ii</div><div class="phonetic">/aɪ/</div><div class="chinese">啊衣</div><div class="examples">
-            <div class="example-item"><span>time</span><div class="speaker-icon" data-word="time"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-            <div class="example-item"><span>like</span><div class="speaker-icon" data-word="like"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-        </div></div>
-        <div class="card"><div class="letter-badge">Oo</div><div class="phonetic">/ɒ/</div><div class="chinese">奥（短）</div><div class="examples">
-            <div class="example-item"><span>hot</span><div class="speaker-icon" data-word="hot"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-            <div class="example-item"><span>dog</span><div class="speaker-icon" data-word="dog"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-        </div></div>
-        <div class="card"><div class="letter-badge">Oo</div><div class="phonetic">/əʊ/</div><div class="chinese">欧</div><div class="examples">
-            <div class="example-item"><span>go</span><div class="speaker-icon" data-word="go"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-            <div class="example-item"><span>home</span><div class="speaker-icon" data-word="home"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-        </div></div>
-        <div class="card"><div class="letter-badge">Oo</div><div class="phonetic">/ɔː/</div><div class="chinese">奥（长）</div><div class="examples">
-            <div class="example-item"><span>door</span><div class="speaker-icon" data-word="door"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-            <div class="example-item"><span>ball</span><div class="speaker-icon" data-word="ball"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-        </div></div>
-        <div class="card"><div class="letter-badge">Uu</div><div class="phonetic">/ʊ/</div><div class="chinese">乌（短）</div><div class="examples">
-            <div class="example-item"><span>put</span><div class="speaker-icon" data-word="put"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-            <div class="example-item"><span>book</span><div class="speaker-icon" data-word="book"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-        </div></div>
-        <div class="card"><div class="letter-badge">Uu</div><div class="phonetic">/uː/</div><div class="chinese">乌（长）</div><div class="examples">
-            <div class="example-item"><span>food</span><div class="speaker-icon" data-word="food"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-            <div class="example-item"><span>blue</span><div class="speaker-icon" data-word="blue"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-        </div></div>
-        <div class="card"><div class="letter-badge">Uu</div><div class="phonetic">/ʌ/</div><div class="chinese">啊（短）</div><div class="examples">
-            <div class="example-item"><span>cup</span><div class="speaker-icon" data-word="cup"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-            <div class="example-item"><span>sun</span><div class="speaker-icon" data-word="sun"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-        </div></div>
-    </div>
+<div class="card"><div class="letter-badge">Aa</div><div class="phonetic">/æ/</div><div class="chinese">哎（大口）</div><div class="examples">
+<div class="example-item"><span>cat</span><div class="speaker-icon" data-word="cat"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+<div class="example-item"><span>apple</span><div class="speaker-icon" data-word="apple"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+</div></div>
+<div class="card"><div class="letter-badge">Aa</div><div class="phonetic">/eɪ/</div><div class="chinese">诶衣</div><div class="examples">
+<div class="example-item"><span>cake</span><div class="speaker-icon" data-word="cake"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+<div class="example-item"><span>day</span><div class="speaker-icon" data-word="day"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+</div></div>
+<div class="card"><div class="letter-badge">Aa</div><div class="phonetic">/ə/</div><div class="chinese">呃（最轻）</div><div class="examples">
+<div class="example-item"><span>about</span><div class="speaker-icon" data-word="about"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+<div class="example-item"><span>teacher</span><div class="speaker-icon" data-word="teacher"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+</div></div>
+<div class="card"><div class="letter-badge">Aa</div><div class="phonetic">/ɑː/</div><div class="chinese">啊（张大）</div><div class="examples">
+<div class="example-item"><span>car</span><div class="speaker-icon" data-word="car"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+<div class="example-item"><span>father</span><div class="speaker-icon" data-word="father"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+</div></div>
+<div class="card"><div class="letter-badge">Aa</div><div class="phonetic">/eə/</div><div class="chinese">哎呃</div><div class="examples">
+<div class="example-item"><span>air</span><div class="speaker-icon" data-word="air"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+<div class="example-item"><span>care</span><div class="speaker-icon" data-word="care"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+</div></div>
+<div class="card"><div class="letter-badge">Ee</div><div class="phonetic">/e/</div><div class="chinese">哎（小口）</div><div class="examples">
+<div class="example-item"><span>bed</span><div class="speaker-icon" data-word="bed"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+<div class="example-item"><span>pen</span><div class="speaker-icon" data-word="pen"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+</div></div>
+<div class="card"><div class="letter-badge">Ee</div><div class="phonetic">/iː/</div><div class="chinese">衣（长）</div><div class="examples">
+<div class="example-item"><span>see</span><div class="speaker-icon" data-word="see"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+<div class="example-item"><span>tea</span><div class="speaker-icon" data-word="tea"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+</div></div>
+<div class="card"><div class="letter-badge">Ee</div><div class="phonetic">/ɪə/</div><div class="chinese">衣呃</div><div class="examples">
+<div class="example-item"><span>here</span><div class="speaker-icon" data-word="here"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+<div class="example-item"><span>near</span><div class="speaker-icon" data-word="near"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+</div></div>
+<div class="card"><div class="letter-badge">Ii</div><div class="phonetic">/ɪ/</div><div class="chinese">衣（短）</div><div class="examples">
+<div class="example-item"><span>sit</span><div class="speaker-icon" data-word="sit"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+<div class="example-item"><span>big</span><div class="speaker-icon" data-word="big"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+</div></div>
+<div class="card"><div class="letter-badge">Ii</div><div class="phonetic">/aɪ/</div><div class="chinese">啊衣</div><div class="examples">
+<div class="example-item"><span>time</span><div class="speaker-icon" data-word="time"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+<div class="example-item"><span>like</span><div class="speaker-icon" data-word="like"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+</div></div>
+<div class="card"><div class="letter-badge">Oo</div><div class="phonetic">/ɒ/</div><div class="chinese">奥（短）</div><div class="examples">
+<div class="example-item"><span>hot</span><div class="speaker-icon" data-word="hot"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+<div class="example-item"><span>dog</span><div class="speaker-icon" data-word="dog"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+</div></div>
+<div class="card"><div class="letter-badge">Oo</div><div class="phonetic">/əʊ/</div><div class="chinese">欧</div><div class="examples">
+<div class="example-item"><span>go</span><div class="speaker-icon" data-word="go"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+<div class="example-item"><span>home</span><div class="speaker-icon" data-word="home"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+</div></div>
+<div class="card"><div class="letter-badge">Oo</div><div class="phonetic">/ɔː/</div><div class="chinese">奥（长）</div><div class="examples">
+<div class="example-item"><span>door</span><div class="speaker-icon" data-word="door"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+<div class="example-item"><span>ball</span><div class="speaker-icon" data-word="ball"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+</div></div>
+<div class="card"><div class="letter-badge">Uu</div><div class="phonetic">/ʊ/</div><div class="chinese">乌（短）</div><div class="examples">
+<div class="example-item"><span>put</span><div class="speaker-icon" data-word="put"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+<div class="example-item"><span>book</span><div class="speaker-icon" data-word="book"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+</div></div>
+<div class="card"><div class="letter-badge">Uu</div><div class="phonetic">/uː/</div><div class="chinese">乌（长）</div><div class="examples">
+<div class="example-item"><span>food</span><div class="speaker-icon" data-word="food"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+<div class="example-item"><span>blue</span><div class="speaker-icon" data-word="blue"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+</div></div>
+<div class="card"><div class="letter-badge">Uu</div><div class="phonetic">/ʌ/</div><div class="chinese">啊（短）</div><div class="examples">
+<div class="example-item"><span>cup</span><div class="speaker-icon" data-word="cup"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+<div class="example-item"><span>sun</span><div class="speaker-icon" data-word="sun"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+</div></div>
+</div>
 
-    <!-- 辅音（单字母） -->
-    <div class="consonant-section">
-        <div class="section-title">🔊 辅音（单字母） <span>21</span></div>
+<div class="consonant-section">
+<div class="section-title">🔊 辅音（单字母） <span>21</span></div>
+<div class="card"><div class="letter-badge">Bb</div><div class="phonetic">/b/</div><div class="chinese">波</div><div class="examples">
+<div class="example-item"><span>bag</span><div class="speaker-icon" data-word="bag"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+<div class="example-item"><span>ball</span><div class="speaker-icon" data-word="ball"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+</div></div>
+<div class="card"><div class="letter-badge">Cc</div><div class="phonetic">/k/</div><div class="chinese">可</div><div class="examples">
+<div class="example-item"><span>cat</span><div class="speaker-icon" data-word="cat"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+<div class="example-item"><span>key</span><div class="speaker-icon" data-word="key"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+</div></div>
+<div class="card"><div class="letter-badge">Dd</div><div class="phonetic">/d/</div><div class="chinese">得</div><div class="examples">
+<div class="example-item"><span>dog</span><div class="speaker-icon" data-word="dog"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+<div class="example-item"><span>day</span><div class="speaker-icon" data-word="day"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+</div></div>
+<div class="card"><div class="letter-badge">Ff</div><div class="phonetic">/f/</div><div class="chinese">夫</div><div class="examples">
+<div class="example-item"><span>fish</span><div class="speaker-icon" data-word="fish"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+<div class="example-item"><span>five</span><div class="speaker-icon" data-word="five"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+</div></div>
+<div class="card"><div class="letter-badge">Gg</div><div class="phonetic">/g/</div><div class="chinese">哥</div><div class="examples">
+<div class="example-item"><span>go</span><div class="speaker-icon" data-word="go"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+<div class="example-item"><span>good</span><div class="speaker-icon" data-word="good"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+</div></div>
+<div class="card"><div class="letter-badge">Hh</div><div class="phonetic">/h/</div><div class="chinese">喝</div><div class="examples">
+<div class="example-item"><span>hat</span><div class="speaker-icon" data-word="hat"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+<div class="example-item"><span>hot</span><div class="speaker-icon" data-word="hot"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+</div></div>
+<div class="card"><div class="letter-badge">Jj</div><div class="phonetic">/dʒ/</div><div class="chinese">之</div><div class="examples">
+<div class="example-item"><span>job</span><div class="speaker-icon" data-word="job"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+<div class="example-item"><span>jump</span><div class="speaker-icon" data-word="jump"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+</div></div>
+<div class="card"><div class="letter-badge">Kk</div><div class="phonetic">/k/</div><div class="chinese">可（K音）</div><div class="examples">
+<div class="example-item"><span>kite</span><div class="speaker-icon" data-word="kite"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+<div class="example-item"><span>key</span><div class="speaker-icon" data-word="key"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+</div></div>
+<div class="card"><div class="letter-badge">Ll</div><div class="phonetic">/l/</div><div class="chinese">了</div><div class="examples">
+<div class="example-item"><span>leg</span><div class="speaker-icon" data-word="leg"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+<div class="example-item"><span>like</span><div class="speaker-icon" data-word="like"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+</div></div>
+<div class="card"><div class="letter-badge">Mm</div><div class="phonetic">/m/</div><div class="chinese">摸</div><div class="examples">
+<div class="example-item"><span>man</span><div class="speaker-icon" data-word="man"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+<div class="example-item"><span>mum</span><div class="speaker-icon" data-word="mum"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+</div></div>
+<div class="card"><div class="letter-badge">Nn</div><div class="phonetic">/n/</div><div class="chinese">呢</div><div class="examples">
+<div class="example-item"><span>no</span><div class="speaker-icon" data-word="no"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+<div class="example-item"><span>sun</span><div class="speaker-icon" data-word="sun"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+</div></div>
+<div class="card"><div class="letter-badge">Pp</div><div class="phonetic">/p/</div><div class="chinese">泼</div><div class="examples">
+<div class="example-item"><span>pen</span><div class="speaker-icon" data-word="pen"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+<div class="example-item"><span>pig</span><div class="speaker-icon" data-word="pig"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+</div></div>
+<div class="card"><div class="letter-badge">Qq</div><div class="phonetic">/kw/</div><div class="chinese">快（连读）</div><div class="examples">
+<div class="example-item"><span>quick</span><div class="speaker-icon" data-word="quick"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+<div class="example-item"><span>queen</span><div class="speaker-icon" data-word="queen"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+</div></div>
+<div class="card"><div class="letter-badge">Rr</div><div class="phonetic">/r/</div><div class="chinese">若</div><div class="examples">
+<div class="example-item"><span>red</span><div class="speaker-icon" data-word="red"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+<div class="example-item"><span>run</span><div class="speaker-icon" data-word="run"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+</div></div>
+<div class="card"><div class="letter-badge">Ss</div><div class="phonetic">/s/</div><div class="chinese">丝</div><div class="examples">
+<div class="example-item"><span>see</span><div class="speaker-icon" data-word="see"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+<div class="example-item"><span>bus</span><div class="speaker-icon" data-word="bus"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+</div></div>
+<div class="card"><div class="letter-badge">Tt</div><div class="phonetic">/t/</div><div class="chinese">特</div><div class="examples">
+<div class="example-item"><span>tea</span><div class="speaker-icon" data-word="tea"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+<div class="example-item"><span>top</span><div class="speaker-icon" data-word="top"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+</div></div>
+<div class="card"><div class="letter-badge">Vv</div><div class="phonetic">/v/</div><div class="chinese">维</div><div class="examples">
+<div class="example-item"><span>van</span><div class="speaker-icon" data-word="van"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+<div class="example-item"><span>five</span><div class="speaker-icon" data-word="five"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+</div></div>
+<div class="card"><div class="letter-badge">Ww</div><div class="phonetic">/w/</div><div class="chinese">我</div><div class="examples">
+<div class="example-item"><span>we</span><div class="speaker-icon" data-word="we"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+<div class="example-item"><span>win</span><div class="speaker-icon" data-word="win"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+</div></div>
+<div class="card"><div class="letter-badge">Xx</div><div class="phonetic">/ks/</div><div class="chinese">克斯</div><div class="examples">
+<div class="example-item"><span>box</span><div class="speaker-icon" data-word="box"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+<div class="example-item"><span>six</span><div class="speaker-icon" data-word="six"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+</div></div>
+<div class="card"><div class="letter-badge">Yy</div><div class="phonetic">/j/</div><div class="chinese">耶</div><div class="examples">
+<div class="example-item"><span>yes</span><div class="speaker-icon" data-word="yes"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+<div class="example-item"><span>you</span><div class="speaker-icon" data-word="you"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+</div></div>
+<div class="card"><div class="letter-badge">Zz</div><div class="phonetic">/z/</div><div class="chinese">日（浊）</div><div class="examples">
+<div class="example-item"><span>zoo</span><div class="speaker-icon" data-word="zoo"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+<div class="example-item"><span>zero</span><div class="speaker-icon" data-word="zero"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+</div></div>
+</div>
 
-        <div class="card"><div class="letter-badge">Bb</div><div class="phonetic">/b/</div><div class="chinese">波</div><div class="examples">
-            <div class="example-item"><span>bag</span><div class="speaker-icon" data-word="bag"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-            <div class="example-item"><span>ball</span><div class="speaker-icon" data-word="ball"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-        </div></div>
-        <div class="card"><div class="letter-badge">Cc</div><div class="phonetic">/k/</div><div class="chinese">可</div><div class="examples">
-            <div class="example-item"><span>cat</span><div class="speaker-icon" data-word="cat"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-            <div class="example-item"><span>key</span><div class="speaker-icon" data-word="key"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-        </div></div>
-        <div class="card"><div class="letter-badge">Dd</div><div class="phonetic">/d/</div><div class="chinese">得</div><div class="examples">
-            <div class="example-item"><span>dog</span><div class="speaker-icon" data-word="dog"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-            <div class="example-item"><span>day</span><div class="speaker-icon" data-word="day"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-        </div></div>
-        <div class="card"><div class="letter-badge">Ff</div><div class="phonetic">/f/</div><div class="chinese">夫</div><div class="examples">
-            <div class="example-item"><span>fish</span><div class="speaker-icon" data-word="fish"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-            <div class="example-item"><span>five</span><div class="speaker-icon" data-word="five"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-        </div></div>
-        <div class="card"><div class="letter-badge">Gg</div><div class="phonetic">/g/</div><div class="chinese">哥</div><div class="examples">
-            <div class="example-item"><span>go</span><div class="speaker-icon" data-word="go"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-            <div class="example-item"><span>good</span><div class="speaker-icon" data-word="good"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-        </div></div>
-        <div class="card"><div class="letter-badge">Hh</div><div class="phonetic">/h/</div><div class="chinese">喝</div><div class="examples">
-            <div class="example-item"><span>hat</span><div class="speaker-icon" data-word="hat"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-            <div class="example-item"><span>hot</span><div class="speaker-icon" data-word="hot"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-        </div></div>
-        <div class="card"><div class="letter-badge">Jj</div><div class="phonetic">/dʒ/</div><div class="chinese">之</div><div class="examples">
-            <div class="example-item"><span>job</span><div class="speaker-icon" data-word="job"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-            <div class="example-item"><span>jump</span><div class="speaker-icon" data-word="jump"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-        </div></div>
-        <div class="card"><div class="letter-badge">Kk</div><div class="phonetic">/k/</div><div class="chinese">可（K音）</div><div class="examples">
-            <div class="example-item"><span>kite</span><div class="speaker-icon" data-word="kite"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-            <div class="example-item"><span>key</span><div class="speaker-icon" data-word="key"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-        </div></div>
-        <div class="card"><div class="letter-badge">Ll</div><div class="phonetic">/l/</div><div class="chinese">了</div><div class="examples">
-            <div class="example-item"><span>leg</span><div class="speaker-icon" data-word="leg"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-            <div class="example-item"><span>like</span><div class="speaker-icon" data-word="like"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-        </div></div>
-        <div class="card"><div class="letter-badge">Mm</div><div class="phonetic">/m/</div><div class="chinese">摸</div><div class="examples">
-            <div class="example-item"><span>man</span><div class="speaker-icon" data-word="man"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-            <div class="example-item"><span>mum</span><div class="speaker-icon" data-word="mum"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-        </div></div>
-        <div class="card"><div class="letter-badge">Nn</div><div class="phonetic">/n/</div><div class="chinese">呢</div><div class="examples">
-            <div class="example-item"><span>no</span><div class="speaker-icon" data-word="no"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-            <div class="example-item"><span>sun</span><div class="speaker-icon" data-word="sun"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-        </div></div>
-        <div class="card"><div class="letter-badge">Pp</div><div class="phonetic">/p/</div><div class="chinese">泼</div><div class="examples">
-            <div class="example-item"><span>pen</span><div class="speaker-icon" data-word="pen"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-            <div class="example-item"><span>pig</span><div class="speaker-icon" data-word="pig"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-        </div></div>
-        <div class="card"><div class="letter-badge">Qq</div><div class="phonetic">/kw/</div><div class="chinese">快（连读）</div><div class="examples">
-            <div class="example-item"><span>quick</span><div class="speaker-icon" data-word="quick"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-            <div class="example-item"><span>queen</span><div class="speaker-icon" data-word="queen"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-        </div></div>
-        <div class="card"><div class="letter-badge">Rr</div><div class="phonetic">/r/</div><div class="chinese">若</div><div class="examples">
-            <div class="example-item"><span>red</span><div class="speaker-icon" data-word="red"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-            <div class="example-item"><span>run</span><div class="speaker-icon" data-word="run"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-        </div></div>
-        <div class="card"><div class="letter-badge">Ss</div><div class="phonetic">/s/</div><div class="chinese">丝</div><div class="examples">
-            <div class="example-item"><span>see</span><div class="speaker-icon" data-word="see"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-            <div class="example-item"><span>bus</span><div class="speaker-icon" data-word="bus"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-        </div></div>
-        <div class="card"><div class="letter-badge">Tt</div><div class="phonetic">/t/</div><div class="chinese">特</div><div class="examples">
-            <div class="example-item"><span>tea</span><div class="speaker-icon" data-word="tea"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-            <div class="example-item"><span>top</span><div class="speaker-icon" data-word="top"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-        </div></div>
-        <div class="card"><div class="letter-badge">Vv</div><div class="phonetic">/v/</div><div class="chinese">维</div><div class="examples">
-            <div class="example-item"><span>van</span><div class="speaker-icon" data-word="van"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-            <div class="example-item"><span>five</span><div class="speaker-icon" data-word="five"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-        </div></div>
-        <div class="card"><div class="letter-badge">Ww</div><div class="phonetic">/w/</div><div class="chinese">我</div><div class="examples">
-            <div class="example-item"><span>we</span><div class="speaker-icon" data-word="we"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-            <div class="example-item"><span>win</span><div class="speaker-icon" data-word="win"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-        </div></div>
-        <div class="card"><div class="letter-badge">Xx</div><div class="phonetic">/ks/</div><div class="chinese">克斯</div><div class="examples">
-            <div class="example-item"><span>box</span><div class="speaker-icon" data-word="box"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-            <div class="example-item"><span>six</span><div class="speaker-icon" data-word="six"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-        </div></div>
-        <div class="card"><div class="letter-badge">Yy</div><div class="phonetic">/j/</div><div class="chinese">耶</div><div class="examples">
-            <div class="example-item"><span>yes</span><div class="speaker-icon" data-word="yes"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-            <div class="example-item"><span>you</span><div class="speaker-icon" data-word="you"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-        </div></div>
-        <div class="card"><div class="letter-badge">Zz</div><div class="phonetic">/z/</div><div class="chinese">日（浊）</div><div class="examples">
-            <div class="example-item"><span>zoo</span><div class="speaker-icon" data-word="zoo"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-            <div class="example-item"><span>zero</span><div class="speaker-icon" data-word="zero"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-        </div></div>
-    </div>
+<div class="special-section">
+<div class="section-title">🔊 特殊辅音（字母组合） <span>7</span></div>
+<div class="card"><div class="letter-badge">ch</div><div class="phonetic">/tʃ/</div><div class="chinese">吃</div><div class="examples">
+<div class="example-item"><span>chair</span><div class="speaker-icon" data-word="chair"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+<div class="example-item"><span>watch</span><div class="speaker-icon" data-word="watch"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+</div></div>
+<div class="card"><div class="letter-badge">sh</div><div class="phonetic">/ʃ/</div><div class="chinese">诗</div><div class="examples">
+<div class="example-item"><span>she</span><div class="speaker-icon" data-word="she"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+<div class="example-item"><span>fish</span><div class="speaker-icon" data-word="fish"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+</div></div>
+<div class="card"><div class="letter-badge">ng</div><div class="phonetic">/ŋ/</div><div class="chinese">嗯</div><div class="examples">
+<div class="example-item"><span>sing</span><div class="speaker-icon" data-word="sing"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+<div class="example-item"><span>king</span><div class="speaker-icon" data-word="king"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+</div></div>
+<div class="card"><div class="letter-badge">s</div><div class="phonetic">/ʒ/</div><div class="chinese">日（浊）</div><div class="examples">
+<div class="example-item"><span>measure</span><div class="speaker-icon" data-word="measure"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+<div class="example-item"><span>vision</span><div class="speaker-icon" data-word="vision"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+</div></div>
+<div class="card"><div class="letter-badge">j</div><div class="phonetic">/dʒ/</div><div class="chinese">之</div><div class="examples">
+<div class="example-item"><span>job</span><div class="speaker-icon" data-word="job"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+<div class="example-item"><span>jump</span><div class="speaker-icon" data-word="jump"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+</div></div>
+<div class="card"><div class="letter-badge">th</div><div class="phonetic">/θ/</div><div class="chinese">思（咬舌）</div><div class="examples">
+<div class="example-item"><span>think</span><div class="speaker-icon" data-word="think"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+<div class="example-item"><span>three</span><div class="speaker-icon" data-word="three"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+</div></div>
+<div class="card"><div class="letter-badge">th</div><div class="phonetic">/ð/</div><div class="chinese">日（咬舌）</div><div class="examples">
+<div class="example-item"><span>this</span><div class="speaker-icon" data-word="this"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+<div class="example-item"><span>that</span><div class="speaker-icon" data-word="that"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
+</div></div>
+</div>
 
-    <!-- 特殊辅音（字母组合） -->
-    <div class="special-section">
-        <div class="section-title">🔊 特殊辅音（字母组合） <span>7</span></div>
+<div class="note">点击小喇叭 · 在线发音，读两次（需联网）</div>
 
-        <div class="card"><div class="letter-badge">ch</div><div class="phonetic">/tʃ/</div><div class="chinese">吃</div><div class="examples">
-            <div class="example-item"><span>chair</span><div class="speaker-icon" data-word="chair"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-            <div class="example-item"><span>watch</span><div class="speaker-icon" data-word="watch"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-        </div></div>
-        <div class="card"><div class="letter-badge">sh</div><div class="phonetic">/ʃ/</div><div class="chinese">诗</div><div class="examples">
-            <div class="example-item"><span>she</span><div class="speaker-icon" data-word="she"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-            <div class="example-item"><span>fish</span><div class="speaker-icon" data-word="fish"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-        </div></div>
-        <div class="card"><div class="letter-badge">ng</div><div class="phonetic">/ŋ/</div><div class="chinese">嗯</div><div class="examples">
-            <div class="example-item"><span>sing</span><div class="speaker-icon" data-word="sing"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-            <div class="example-item"><span>king</span><div class="speaker-icon" data-word="king"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-        </div></div>
-        <div class="card"><div class="letter-badge">s</div><div class="phonetic">/ʒ/</div><div class="chinese">日（浊）</div><div class="examples">
-            <div class="example-item"><span>measure</span><div class="speaker-icon" data-word="measure"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-            <div class="example-item"><span>vision</span><div class="speaker-icon" data-word="vision"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-        </div></div>
-        <div class="card"><div class="letter-badge">j</div><div class="phonetic">/dʒ/</div><div class="chinese">之</div><div class="examples">
-            <div class="example-item"><span>job</span><div class="speaker-icon" data-word="job"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-            <div class="example-item"><span>jump</span><div class="speaker-icon" data-word="jump"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-        </div></div>
-        <div class="card"><div class="letter-badge">th</div><div class="phonetic">/θ/</div><div class="chinese">思（咬舌）</div><div class="examples">
-            <div class="example-item"><span>think</span><div class="speaker-icon" data-word="think"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-            <div class="example-item"><span>three</span><div class="speaker-icon" data-word="three"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-        </div></div>
-        <div class="card"><div class="letter-badge">th</div><div class="phonetic">/ð/</div><div class="chinese">日（咬舌）</div><div class="examples">
-            <div class="example-item"><span>this</span><div class="speaker-icon" data-word="this"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-            <div class="example-item"><span>that</span><div class="speaker-icon" data-word="that"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></div></div>
-        </div></div>
-    </div>
+<script>
+(function(){
+  'use strict';
 
-    <div class="note">点击小喇叭读两次 · 先读一次，结束后自动再读一次</div>
+  // 有道发音接口（支持美音 type=2）
+  // 格式：https://dict.youdao.com/dictvoice?audio=单词&type=2
+  function getAudioUrl(word){
+    // 对单词做 URL 编码
+    return 'https://dict.youdao.com/dictvoice?audio=' + encodeURIComponent(word) + '&type=2';
+  }
 
-    <script>
-        (function() {
-            'use strict';
+  // 播放两次，串行：第一次结束后再播放第二次
+  function speakTwice(word){
+    if(!word) return;
 
-            const synth = window.speechSynthesis;
-            let voices = [];
-            let voicesReady = false;
+    var url = getAudioUrl(word);
 
-            function loadVoices() {
-                voices = synth.getVoices();
-                if (voices.length > 0) voicesReady = true;
-            }
+    // 第一次
+    var audio1 = new Audio(url);
+    audio1.preload = 'auto';
+    audio1.volume = 1;
 
-            loadVoices();
-            if (synth.onvoiceschanged !== undefined) {
-                synth.onvoiceschanged = loadVoices;
-            }
+    audio1.onended = function(){
+      // 稍作延迟，再播放第二次
+      setTimeout(function(){
+        var audio2 = new Audio(url);
+        audio2.preload = 'auto';
+        audio2.volume = 1;
+        audio2.play().catch(function(err){
+          console.warn('第二次播放失败:', err);
+        });
+      }, 150);
+    };
 
-            function getEnglishVoice() {
-                if (!voices.length) return null;
-                let voice = voices.find(v => v.lang === 'en-US' || v.lang === 'en_US');
-                if (!voice) voice = voices.find(v => v.lang === 'en-GB' || v.lang === 'en_GB');
-                if (!voice) voice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en'));
-                return voice || null;
-            }
+    audio1.onerror = function(err){
+      console.warn('音频加载失败:', err);
+      // 如果加载失败，尝试使用备用接口? 暂时提示
+    };
 
-            // 串行朗读两次：第一次结束后再读第二次，避免浏览器丢弃队列
-            function speakTwice(word) {
-                if (!word) return;
+    // 播放第一次
+    audio1.play().catch(function(err){
+      // 自动播放被阻止时（极少），用户已经点击了，一般不会
+      console.warn('播放被阻止:', err);
+      // 尝试用 Web Audio 或者再次播放
+      // 部分浏览器需要用户手势，但这里已经在 click 事件中，应该可以
+    });
+  }
 
-                // 如果语音未加载，再试一次
-                if (!voicesReady) {
-                    voices = synth.getVoices();
-                    if (voices.length > 0) voicesReady = true;
-                }
+  // 事件委托
+  document.body.addEventListener('click', function(e){
+    var speaker = e.target.closest('.speaker-icon');
+    if(!speaker) return;
 
-                const voice = getEnglishVoice();
+    e.preventDefault();
+    e.stopPropagation();
 
-                function createUtterance() {
-                    const u = new SpeechSynthesisUtterance(word);
-                    u.lang = 'en-US';
-                    u.rate = 0.85;
-                    u.pitch = 1;
-                    u.volume = 1;
-                    if (voice) u.voice = voice;
-                    return u;
-                }
+    var word = speaker.dataset.word;
+    if(word){
+      speakTwice(word);
+    }
 
-                // 第一次
-                const first = createUtterance();
-                first.onend = function() {
-                    // 第一次结束后，稍作延迟再读第二次
-                    setTimeout(() => {
-                        const second = createUtterance();
-                        synth.speak(second);
-                    }, 180);
-                };
-                first.onerror = function(e) {
-                    console.warn('speech error:', e);
-                };
+    // 视觉反馈
+    speaker.style.transform = 'scale(0.9)';
+    setTimeout(function(){
+      speaker.style.transform = '';
+    }, 150);
+  });
 
-                synth.speak(first);
-            }
-
-            // 事件委托
-            document.body.addEventListener('click', function(e) {
-                const speaker = e.target.closest('.speaker-icon');
-                if (!speaker) return;
-
-                e.preventDefault();
-                e.stopPropagation();
-
-                let word = speaker.dataset.word;
-
-                if (word) {
-                    speakTwice(word);
-                }
-
-                // 视觉反馈
-                speaker.style.transform = 'scale(0.9)';
-                setTimeout(() => {
-                    speaker.style.transform = '';
-                }, 150);
-            });
-
-            // 首次点击页面时尝试激活语音（部分浏览器需要）
-            document.body.addEventListener('click', function initSpeech() {
-                if (!voicesReady) {
-                    voices = synth.getVoices();
-                    if (voices.length > 0) voicesReady = true;
-                }
-                // 某些浏览器需要先播放一个空语音才能激活
-                if (synth.getVoices().length === 0) {
-                    const u = new SpeechSynthesisUtterance('');
-                    u.volume = 0;
-                    synth.speak(u);
-                }
-            }, { once: true });
-        })();
-    </script>
+  // 预加载一些常用单词音频（可选，加速首次播放）
+  // 可以注释掉，避免初始请求过多
+  // 这里不做预加载，按需加载即可
+})();
+</script>
 </body>
 </html>
