@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>中英互译 · 发音与音标 (终极兼容版)</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family: system-ui,-apple-system,sans-serif; }
+  body {
+    background: linear-gradient(145deg,#f5f8fe,#e8eef8);
+    min-height:100vh; display:flex; align-items:center; justify-content:center; padding:16px;
+  }
+  .card {
+    background:#fff; max-width:560px; width:100%; border-radius:32px;
+    box-shadow:0 20px 40px -12px rgba(0,20,40,.22); padding:28px 22px 30px;
+  }
+  h1 { font-size:1.8rem; font-weight:600; color:#0b1c2e; text-align:center; margin-bottom:6px; }
+  .subhead {
+    text-align:center; font-size:.9rem; color:#5e6f8d; margin-bottom:24px;
+    background:#f0f4fa; padding:8px 14px; border-radius:40px; width:fit-content; margin-left:auto; margin-right:auto;
+  }
+  .input-area {
+    background:#f8fafd; border-radius:22px; padding:8px 8px 8px 18px; display:flex;
+    align-items:center; border:1.5px solid #d9e2ee; margin-bottom:20px; transition:.2s;
+  }
+  .input-area:focus-within { border-color:#2f7cf6; box-shadow:0 0 0 4px rgba(47,124,246,.15); background:#fff; }
+  .input-area input {
+    flex:1; border:none; background:transparent; font-size:1.15rem; padding:14px 8px 14px 0;
+    outline:none; color:#0b1c2e; min-width:0;
+  }
+  .translate-btn {
+    background:#2f7cf6; border:none; color:#fff; font-size:1rem; font-weight:500;
+    padding:14px 20px; border-radius:30px; cursor:pointer; white-space:nowrap; transition:.2s;
+  }
+  .translate-btn:active { transform:scale(.96); }
+  .translate-btn:disabled { background:#a9c2e8; }
+  
+  .result-section {
+    background:#fff; border-radius:24px; padding:20px; border:1px solid #e6ecf3;
+    min-height: 120px;
+  }
+  .result-row { display:flex; align-items:flex-start; gap:14px; }
+  
+  .text-content { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+  
+  .result-text {
+    font-size:1.35rem; line-height:1.5; color:#0d2a44; word-break:break-word; font-weight:600;
+  }
+  .result-text.placeholder { color:#a3b5cc; font-weight:400; font-size:1.05rem; font-style:italic; }
+  
+  .phonetic-text {
+    font-size: 0.95rem; color: #6b7c93; font-family: "Lucida Sans Unicode", "Arial Unicode MS", sans-serif;
+    letter-spacing: 0.5px; min-height: 1.2rem; display: none;
+  }
+
+  .speaker-btn {
+    background:#eef3fc; border:none; width:50px; height:50px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; cursor:pointer; flex-shrink:0;
+    color:#1f5fcf; transition:.2s; margin-top: 4px;
+  }
+  .speaker-btn:active { transform:scale(.92); background:#cfdefa; }
+  .speaker-btn.playing { animation: pulse 1s infinite; background: #2f7cf6; color: #fff; }
+  .speaker-btn.disabled { opacity:.35; pointer-events:none; }
+  .speaker-btn svg { width:26px; height:26px; fill:currentColor; }
+  
+  @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.6; } 100% { opacity: 1; } }
+
+  .tag {
+    display:inline-block; font-size:.68rem; font-weight:600; padding:5px 11px;
+    border-radius:20px; background:#eef3fc; color:#1f5fcf; margin-bottom:12px; text-transform:uppercase; letter-spacing:.5px;
+  }
+  .direction-hint {
+    display:flex; justify-content:space-between; align-items:center; font-size:.8rem; color:#5e6f8d;
+    margin-bottom:10px; padding:0 4px;
+  }
+  .badge { background:#e9f0fe; padding:4px 12px; border-radius:30px; color:#1f5fcf; font-size:.75rem; }
+  .error-msg {
+    color:#c84a4a; font-size:.85rem; padding:8px 12px; background:#fff2f2;
+    border-radius:40px; margin-top:12px; text-align:center; display:none;
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>🌐 译点通</h1>
+  <div style="text-align:center"><div class="subhead">支持单词 / 整句 · 附音标与发音</div></div>
+
+  <div class="input-area">
+    <input type="text" id="inputText" placeholder="输入中文或英文…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+    <button class="translate-btn" id="translateBtn">翻译</button>
+  </div>
+
+  <div class="direction-hint">
+    <span>自动检测语言</span>
+    <span class="badge" id="detectedLang">等待输入</span>
+  </div>
+
+  <div class="result-section">
+    <div class="tag" id="resultTag">翻译结果</div>
+    <div class="result-row">
+      <div class="text-content">
+        <div class="result-text placeholder" id="resultText">翻译内容将显示在这里</div>
+        <div class="phonetic-text" id="phoneticText"></div>
+      </div>
+      <button class="speaker-btn disabled" id="speakerBtn" aria-label="朗读">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 4v16l-5-5H5v-6h2l5-5zM16 7.5v9c1.5-.8 2.5-2.3 2.5-4.5s-1-3.7-2.5-4.5z"/>
+          <path d="M16 2v2c2.5 1.1 4.5 3.9 4.5 8s-2 6.9-4.5 8v2c3.8-1.5 6.5-5.2 6.5-10s-2.7-8.5-6.5-10z"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="error-msg" id="errorMsg"></div>
+</div>
+
+<script>
+(function(){
+  const inputEl       = document.getElementById('inputText');
+  const translateBtn  = document.getElementById('translateBtn');
+  const resultTextEl  = document.getElementById('resultText');
+  const phoneticTextEl= document.getElementById('phoneticText');
+  const speakerBtn    = document.getElementById('speakerBtn');
+  const detectedLangEl= document.getElementById('detectedLang');
+  const resultTagEl   = document.getElementById('resultTag');
+  const errorMsgEl    = document.getElementById('errorMsg');
+
+  // 用于第三方在线发音的 Audio 对象
+  let audioPlayer = new Audio();
+  let currentSpeakText = ''; // 当前需要朗读的文本
+
+  // ========== 工具函数 ==========
+  function containsChinese(t){ return /[\u4e00-\u9fa5]/.test(t); }
+  function containsEnglish(t){ return /[a-zA-Z]/.test(t); }
+
+  function showError(msg){
+    errorMsgEl.textContent = msg;
+    errorMsgEl.style.display = 'block';
+    clearTimeout(errorMsgEl._t);
+    errorMsgEl._t = setTimeout(()=> errorMsgEl.style.display='none', 3000);
+  }
+
+  // ========== 获取音标 ==========
+  async function fetchPhonetic(word) {
+    try {
+      const res = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(word)}`);
+      if(!res.ok) return '';
+      const data = await res.json();
+      if(data && data[0] && data[0].phonetics) {
+        const ph = data[0].phonetics.find(p => p.text);
+        return ph ? ph.text : '';
+      }
+    } catch(e) {}
+    return '';
+  }
+
+  // ========== 翻译逻辑 ==========
+  async function doTranslate(){
+    const text = inputEl.value.trim();
+    if(!text){ showError('请输入内容'); return; }
+
+    const isChinese = containsChinese(text);
+    const isEnglish = containsEnglish(text);
+    if(!isChinese && !isEnglish){ showError('请输入中文或英文'); return; }
+
+    translateBtn.disabled = true;
+    translateBtn.textContent = '翻译中…';
+    phoneticTextEl.style.display = 'none';
+    speakerBtn.classList.add('disabled');
+
+    try {
+      let translated = '';
+      let langPair = isChinese ? 'zh-CN|en' : 'en|zh-CN';
+      
+      const url = 'https://api.mymemory.translated.net/get?q=' + encodeURIComponent(text) + '&langpair=' + langPair;
+      const res = await fetch(url);
+      const data = await res.json();
+      
+      if (data && data.responseData && data.responseData.translatedText) {
+        translated = data.responseData.translatedText;
+        translated = translated.replace(/&#39;/g,"'").replace(/&quot;/g,'"').replace(/&amp;/g,'&');
+      } else {
+        throw new Error('翻译结果为空');
+      }
+
+      resultTextEl.textContent = translated;
+      resultTextEl.classList.remove('placeholder');
+      speakerBtn.classList.remove('disabled');
+
+      let wordForPhonetic = '';
+      let showPhonetic = false;
+
+      if (isChinese) {
+        detectedLangEl.textContent = '中文 → 英文';
+        resultTagEl.textContent = '英文翻译';
+        currentSpeakText = translated; // 中文输入，读翻译后的英文
+        const match = translated.match(/[a-zA-Z]+/);
+        if (match) { wordForPhonetic = match[0]; showPhonetic = true; }
+      } else {
+        detectedLangEl.textContent = '英文 → 中文';
+        resultTagEl.textContent = '中文翻译';
+        currentSpeakText = text; // 英文输入，读英文原文
+        const match = text.match(/[a-zA-Z]+/);
+        if (match) { wordForPhonetic = match[0]; showPhonetic = true; }
+      }
+
+      if (showPhonetic && wordForPhonetic) {
+        fetchPhonetic(wordForPhonetic).then(ipa => {
+          if (ipa) {
+            phoneticTextEl.textContent = `/${ipa}/`;
+            phoneticTextEl.style.display = 'block';
+          }
+        });
+      }
+
+    } catch(err){
+      showError('翻译请求失败，请检查网络');
+    } finally {
+      translateBtn.disabled = false;
+      translateBtn.textContent = '翻译';
+    }
+  }
+
+  // ========== 核心：万能发音引擎 ==========
+  function playSound() {
+    if(!currentSpeakText) return;
+    
+    // 停止正在播放的
+    audioPlayer.pause();
+    if(window.speechSynthesis) window.speechSynthesis.cancel();
+
+    speakerBtn.classList.add('playing');
+
+    // 判断是否支持系统原生 TTS (电脑端通常支持)
+    const useNativeTTS = ('speechSynthesis' in window) && (window.speechSynthesis.getVoices().length > 0);
+
+    if (useNativeTTS) {
+      // --- 方案 A：系统原生 TTS ---
+      const utterance = new SpeechSynthesisUtterance(currentSpeakText);
+      utterance.lang = 'en-US';
+      utterance.rate = 0.9;
+      
+      const voices = window.speechSynthesis.getVoices();
+      const enVoice = voices.find(v => v.lang.includes('en') && v.name.includes('Google')) || 
+                      voices.find(v => v.lang.includes('en')) || 
+                      voices[0];
+      if(enVoice) utterance.voice = enVoice;
+
+      utterance.onend = () => speakerBtn.classList.remove('playing');
+      utterance.onerror = () => {
+        // 原生语音报错时，无缝切换到第三方
+        speakerBtn.classList.remove('playing');
+        playThirdPartyTTS();
+      };
+
+      window.speechSynthesis.speak(utterance);
+    } else {
+      // --- 方案 B：第三方免费发音接口 (完美绕过限制) ---
+      playThirdPartyTTS();
+    }
+  }
+
+  // 第三方发音兜底方案
+  function playThirdPartyTTS() {
+    // 使用有道词典的免费发音接口 (极其稳定，直接返回 MP3)
+    // type=2 代表英音，type=1 代表美音
+    const audioUrl = `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(currentSpeakText)}&type=2`;
+    
+    audioPlayer.src = audioUrl;
+    audioPlayer.play().then(() => {
+      speakerBtn.classList.add('playing');
+    }).catch(e => {
+      console.error("第三方发音失败:", e);
+      showError('由于网络限制，发音加载失败');
+      speakerBtn.classList.remove('playing');
+    });
+    
+    // 播放结束或出错时移除动画
+    audioPlayer.onended = () => speakerBtn.classList.remove('playing');
+    audioPlayer.onerror = () => {
+      speakerBtn.classList.remove('playing');
+      showError('发音资源加载失败');
+    };
+  }
+
+  // ========== 事件绑定 ==========
+  translateBtn.addEventListener('click', doTranslate);
+  inputEl.addEventListener('keydown', e => { if(e.key === 'Enter') doTranslate(); });
+  speakerBtn.addEventListener('click', playSound);
+
+  // 预加载系统语音
+  if(window.speechSynthesis) {
+    window.speechSynthesis.getVoices();
+    window.speechSynthesis.onvoiceschanged = () => { window.speechSynthesis.getVoices(); };
+  }
+})();
+</script>
+</body>
+</html>
